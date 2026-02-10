@@ -3,8 +3,6 @@ Sistema de Reservas de Restaurante
 Punto de entrada principal del programa
 """
 from reservas import checar_reservas, hacer_reserva, cancelar_reservacion
-from utilidades import limpiar_pantalla
-
 
 def mostrar_menu():
     """
