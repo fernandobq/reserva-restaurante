@@ -440,10 +440,10 @@ HORA_CIERRE = 21
 
 ## Mejoras Futuras (Roadmap)
 
-### Versión 1.1 - Persistencia
-- [ ] Guardar reservas en archivo JSON
-- [ ] Cargar reservas al iniciar el programa
-- [ ] Backup automático
+### Versión 1.1 - Persistencia ✅ COMPLETADO
+- [x] Guardar reservas en archivo JSON
+- [x] Cargar reservas al iniciar el programa
+- [x] Backup automático
 
 ### Versión 1.2 - Validaciones Avanzadas
 - [ ] No permitir reservas en fechas pasadas
@@ -456,7 +456,8 @@ HORA_CIERRE = 21
 - [ ] Sistema de lista de espera
 
 ### Versión 2.0 - Funcionalidades Avanzadas
-- [ ] Editar reservaciones existentes
+- [x] Editar reservaciones existentes (modificar fecha/hora) ✅ COMPLETADO en v1.1+
+- [ ] Editar datos personales (nombre, teléfono, correo)
 - [ ] Múltiples mesas/salones
 - [ ] Notificaciones por correo
 - [ ] Recordatorios automáticos

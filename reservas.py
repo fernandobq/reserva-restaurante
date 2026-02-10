@@ -216,9 +216,231 @@ def hacer_reserva(reservas, fecha_inicial=None):
     pausar()
 
 
+def modificar_reservacion(reservas):
+    """
+    Opción 3: Permite modificar una reservación existente (fecha u hora) usando el ID
+    
+    Args:
+        reservas (dict): Diccionario de todas las reservas
+    """
+    print("\n" + "=" * 50)
+    print("           MODIFICAR RESERVACIÓN")
+    print("=" * 50)
+    
+    while True:
+        id_reserva = input("\nIngrese su ID de reservación: ").strip().upper()
+        
+        # Buscar reserva
+        reserva = buscar_reserva_por_id(id_reserva, reservas)
+        
+        if not reserva:
+            print("\n❌ ID no encontrado")
+            print("\nOpciones:")
+            print("1. Reintentar")
+            print("2. Volver al menú principal")
+            
+            opcion = input("\nSeleccione una opción (1-2): ").strip()
+            
+            if opcion == "1":
+                continue
+            else:
+                return
+        
+        # Mostrar información de la reserva actual
+        print("\n" + "━" * 50)
+        print("Reserva encontrada:")
+        print("━" * 50)
+        print(f"Nombre: {reserva['nombre']}")
+        print(f"Fecha actual: {reserva['fecha']}")
+        print(f"Hora actual: {formatear_hora_rango(reserva['hora'])}")
+        print("━" * 50)
+        
+        # Guardar datos actuales
+        fecha_anterior = reserva['fecha']
+        hora_anterior = reserva['hora']
+        
+        # Menú de modificación
+        print("\n¿Qué desea modificar?")
+        print("1. Cambiar fecha")
+        print("2. Cambiar hora (mismo día)")
+        print("3. Cambiar fecha y hora")
+        print("4. Cancelar modificación")
+        
+        opcion_mod = input("\nSeleccione una opción (1-4): ").strip()
+        
+        if opcion_mod == "4":
+            print("\nModificación cancelada")
+            pausar()
+            return
+        
+        nueva_fecha = fecha_anterior
+        nueva_hora = None
+        
+        # Opción 1: Cambiar fecha
+        if opcion_mod == "1":
+            while True:
+                fecha = input("\nIngrese la nueva fecha (DD/MM/YYYY): ").strip()
+                
+                if not validar_fecha(fecha):
+                    print("❌ Fecha inválida. Use el formato DD/MM/YYYY")
+                    continue
+                
+                nueva_fecha = fecha
+                break
+            
+            # Mostrar disponibilidad y seleccionar hora
+            mostrar_disponibilidad(nueva_fecha, reservas)
+            horas_disponibles = listar_horas_disponibles(nueva_fecha, reservas)
+            
+            if not horas_disponibles:
+                print("\n❌ No hay horarios disponibles para esta fecha")
+                print("Modificación cancelada")
+                pausar()
+                return
+            
+            print("\nHoras disponibles:")
+            for i, hora in enumerate(horas_disponibles, 1):
+                rango = formatear_hora_rango(hora)
+                print(f"{i}. {rango}")
+            
+            try:
+                seleccion = int(input("\nSeleccione nueva hora: ").strip())
+                if 1 <= seleccion <= len(horas_disponibles):
+                    nueva_hora = horas_disponibles[seleccion - 1]
+                else:
+                    print("❌ Opción inválida. Modificación cancelada")
+                    pausar()
+                    return
+            except ValueError:
+                print("❌ Debe ingresar un número. Modificación cancelada")
+                pausar()
+                return
+        
+        # Opción 2: Cambiar hora (mismo día)
+        elif opcion_mod == "2":
+            mostrar_disponibilidad(nueva_fecha, reservas)
+            horas_disponibles = listar_horas_disponibles(nueva_fecha, reservas)
+            
+            if not horas_disponibles:
+                print("\n❌ No hay horarios disponibles para esta fecha")
+                print("Modificación cancelada")
+                pausar()
+                return
+            
+            print("\nHoras disponibles:")
+            for i, hora in enumerate(horas_disponibles, 1):
+                rango = formatear_hora_rango(hora)
+                print(f"{i}. {rango}")
+            
+            try:
+                seleccion = int(input("\nSeleccione nueva hora: ").strip())
+                if 1 <= seleccion <= len(horas_disponibles):
+                    nueva_hora = horas_disponibles[seleccion - 1]
+                else:
+                    print("❌ Opción inválida. Modificación cancelada")
+                    pausar()
+                    return
+            except ValueError:
+                print("❌ Debe ingresar un número. Modificación cancelada")
+                pausar()
+                return
+        
+        # Opción 3: Cambiar fecha y hora
+        elif opcion_mod == "3":
+            while True:
+                fecha = input("\nIngrese la nueva fecha (DD/MM/YYYY): ").strip()
+                
+                if not validar_fecha(fecha):
+                    print("❌ Fecha inválida. Use el formato DD/MM/YYYY")
+                    continue
+                
+                nueva_fecha = fecha
+                break
+            
+            # Mostrar disponibilidad y seleccionar hora
+            mostrar_disponibilidad(nueva_fecha, reservas)
+            horas_disponibles = listar_horas_disponibles(nueva_fecha, reservas)
+            
+            if not horas_disponibles:
+                print("\n❌ No hay horarios disponibles para esta fecha")
+                print("Modificación cancelada")
+                pausar()
+                return
+            
+            print("\nHoras disponibles:")
+            for i, hora in enumerate(horas_disponibles, 1):
+                rango = formatear_hora_rango(hora)
+                print(f"{i}. {rango}")
+            
+            try:
+                seleccion = int(input("\nSeleccione nueva hora: ").strip())
+                if 1 <= seleccion <= len(horas_disponibles):
+                    nueva_hora = horas_disponibles[seleccion - 1]
+                else:
+                    print("❌ Opción inválida. Modificación cancelada")
+                    pausar()
+                    return
+            except ValueError:
+                print("❌ Debe ingresar un número. Modificación cancelada")
+                pausar()
+                return
+        else:
+            print("❌ Opción inválida. Modificación cancelada")
+            pausar()
+            return
+        
+        # Verificar si hay cambios reales
+        if nueva_fecha == fecha_anterior and nueva_hora == hora_anterior:
+            print("\n⚠️  El horario seleccionado es el mismo que el actual")
+            print("No hay cambios que realizar")
+            pausar()
+            return
+        
+        # Mostrar resumen de cambios y confirmar
+        print("\n" + "━" * 50)
+        print("Confirmar cambios:")
+        print("━" * 50)
+        print(f"Horario anterior: {fecha_anterior} {formatear_hora_rango(hora_anterior)}")
+        print(f"Horario nuevo:    {nueva_fecha} {formatear_hora_rango(nueva_hora)}")
+        print("━" * 50)
+        
+        confirmacion = input("\n¿Confirmar modificación? (S/N): ").strip().upper()
+        
+        if confirmacion == "S":
+            # Eliminar reserva anterior
+            del reservas[fecha_anterior][hora_anterior]
+            
+            # Limpiar fecha anterior si no hay más reservas
+            if not reservas[fecha_anterior]:
+                del reservas[fecha_anterior]
+            
+            # Crear estructura de nueva fecha si no existe
+            if nueva_fecha not in reservas:
+                reservas[nueva_fecha] = {}
+            
+            # Crear nueva reserva con el mismo ID y datos personales
+            reservas[nueva_fecha][nueva_hora] = {
+                'id': id_reserva,
+                'nombre': reserva['nombre'],
+                'telefono': reserva['telefono'],
+                'correo': reserva['correo'],
+                'fecha': nueva_fecha,
+                'hora': nueva_hora
+            }
+            
+            print("\n✓ Reservación modificada exitosamente")
+            print(f"  Su ID sigue siendo: {id_reserva}")
+            pausar()
+            break
+        else:
+            print("\nModificación cancelada")
+            pausar()
+            return
+
+
 def cancelar_reservacion(reservas):
     """
-    Opción 3: Permite cancelar una reservación usando el ID
+    Opción 4: Permite cancelar una reservación usando el ID
     
     Args:
         reservas (dict): Diccionario de todas las reservas
