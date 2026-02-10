@@ -2,7 +2,8 @@
 Sistema de Reservas de Restaurante
 Punto de entrada principal del programa
 """
-from reservas import checar_reservas, hacer_reserva, cancelar_reservacion
+from reservas import checar_reservas, hacer_reserva, modificar_reservacion, cancelar_reservacion
+from persistencia import cargar_reservas, guardar_reservas
 
 def mostrar_menu():
     """
@@ -13,8 +14,9 @@ def mostrar_menu():
     print("=" * 50)
     print("\n1. Checar reservas")
     print("2. Hacer una reserva")
-    print("3. Cancelar reservación")
-    print("4. Salir")
+    print("3. Modificar reservación")
+    print("4. Cancelar reservación")
+    print("5. Salir")
     print("\n" + "=" * 50)
 
 
@@ -22,27 +24,41 @@ def menu_principal():
     """
     Función principal que gestiona el menú y la navegación del sistema
     """
-    # Diccionario principal de reservas (en memoria durante la sesión)
-    reservas = {}
-    
     print("\n¡Bienvenido al Sistema de Reservas!")
+    print("\nCargando datos...")
+    
+    # Cargar reservas desde archivo JSON
+    reservas = cargar_reservas()
+    
+    # Contar reservas cargadas
+    total_reservas = sum(len(bloques) for bloques in reservas.values())
+    if total_reservas > 0:
+        print(f"✓ {total_reservas} reserva(s) cargada(s)")
     
     while True:
         mostrar_menu()
-        opcion = input("\nSeleccione una opción (1-4): ").strip()
+        opcion = input("\nSeleccione una opción (1-5): ").strip()
         
         if opcion == "1":
             checar_reservas(reservas)
         elif opcion == "2":
+            # Hacer una reserva y guardar cambios
             hacer_reserva(reservas)
+            guardar_reservas(reservas)
         elif opcion == "3":
-            cancelar_reservacion(reservas)
+            # Modificar reservación y guardar cambios
+            modificar_reservacion(reservas)
+            guardar_reservas(reservas)
         elif opcion == "4":
+            # Cancelar reservación y guardar cambios
+            cancelar_reservacion(reservas)
+            guardar_reservas(reservas)
+        elif opcion == "5":
             print("\n¡Gracias por usar el sistema de reservas!")
             print("¡Hasta luego!\n")
             break
         else:
-            print("\n❌ Opción inválida. Por favor seleccione 1, 2, 3 o 4")
+            print("\n❌ Opción inválida. Por favor seleccione 1, 2, 3, 4 o 5")
             input("\nPresione Enter para continuar...")
 
 

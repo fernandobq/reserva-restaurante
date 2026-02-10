@@ -22,11 +22,12 @@ python3 main.py
 ## Uso del Sistema
 
 ### Menú Principal
-Al iniciar el programa verás 4 opciones:
+Al iniciar el programa verás 5 opciones:
 1. Checar reservas
 2. Hacer una reserva
-3. Cancelar reservación
-4. Salir
+3. Modificar reservación
+4. Cancelar reservación
+5. Salir
 
 ### 1. Checar Reservas
 - Ingresa una fecha en formato `DD/MM/YYYY` (ejemplo: `15/02/2026`)
@@ -45,7 +46,19 @@ Al iniciar el programa verás 4 opciones:
 - Al confirmar, recibirás un **ID de reservación** único
 - **IMPORTANTE:** Guarda el ID, lo necesitarás para cancelar
 
-### 3. Cancelar Reservación
+### 3. Modificar Reservación
+- Ingresa tu ID de reservación
+- El sistema mostrará los datos actuales de tu reserva
+- Elige qué deseas modificar:
+  - Cambiar fecha (manteniendo la misma hora si está disponible)
+  - Cambiar hora (en el mismo día)
+  - Cambiar fecha y hora
+- El sistema mostrará las opciones disponibles
+- Confirma los cambios antes de aplicarlos
+- Tu ID de reservación permanece igual
+- Si el ID no existe, podrás reintentarlo o volver al menú
+
+### 4. Cancelar Reservación
 - Ingresa tu ID de reservación
 - El sistema mostrará los datos de tu reserva
 - Confirma si deseas cancelar (S/N)
@@ -84,16 +97,17 @@ usuario.dominio   ❌
 
 ## Salir del Programa
 
-- Opción 4 en el menú principal
+- Opción 5 en el menú principal
 - O presiona `Ctrl + C` en cualquier momento
 
 ## Notas Importantes
 
-- Los datos NO se guardan al cerrar el programa
-- Cada sesión comienza con la lista de reservas vacía
+- **Los datos SÍ se guardan automáticamente** en archivo JSON
+- Al iniciar el programa, se cargan las reservas anteriores
+- Se crean backups automáticos al guardar cambios
 - Los horarios son de 9:00 AM a 9:00 PM
 - Cada reserva dura exactamente 1 hora
-- No puedes modificar una reserva, solo cancelarla y crear una nueva
+- Puedes modificar una reserva (cambiar fecha u hora) usando tu ID
 
 ## Solución de Problemas
 
