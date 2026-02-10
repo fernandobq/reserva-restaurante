@@ -1,0 +1,12 @@
+# Sistema de Reservas de Restaurante
+# Este proyecto usa solo librerías estándar de Python 3.x
+
+# No se requieren dependencias externas
+# El proyecto utiliza:
+# - random (generación de IDs)
+# - string (manipulación de caracteres)
+# - re (expresiones regulares para validaciones)
+# - datetime (validación de fechas)
+# - os (limpieza de pantalla)
+
+# Python 3.7 o superior recomendado
